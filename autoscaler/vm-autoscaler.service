@@ -7,11 +7,11 @@ Requires=libvirtd.service
 Type=simple
 # Tunables via environment. Match these to your domain's <maxMemory>.
 Environment=AUTOSCALER_DOMAIN=windows-vm
-Environment=AUTOSCALER_MIN_MB=2048
+Environment=AUTOSCALER_MIN_MB=8192
 Environment=AUTOSCALER_MAX_MB=24576
 Environment=AUTOSCALER_STEP_MB=1024
-Environment=AUTOSCALER_GROW=0.20
-Environment=AUTOSCALER_SHRINK=0.60
+Environment=AUTOSCALER_GROW=0.25
+Environment=AUTOSCALER_SHRINK=0.80
 Environment=AUTOSCALER_POLL=15
 Environment=AUTOSCALER_COOLDOWN=30
 
