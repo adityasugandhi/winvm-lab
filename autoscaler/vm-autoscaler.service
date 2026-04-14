@@ -1,0 +1,28 @@
+[Unit]
+Description=VM memory autoscaler for QEMU/KVM
+After=libvirtd.service
+Requires=libvirtd.service
+
+[Service]
+Type=simple
+# Tunables via environment. Match these to your domain's <maxMemory>.
+Environment=AUTOSCALER_DOMAIN=windows-vm
+Environment=AUTOSCALER_MIN_MB=2048
+Environment=AUTOSCALER_MAX_MB=24576
+Environment=AUTOSCALER_STEP_MB=1024
+Environment=AUTOSCALER_GROW=0.20
+Environment=AUTOSCALER_SHRINK=0.60
+Environment=AUTOSCALER_POLL=15
+Environment=AUTOSCALER_COOLDOWN=30
+
+ExecStart=/opt/vm-autoscaler/autoscaler.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Needs root for libvirt system URI and /proc/meminfo (the latter works for anyone)
+User=root
+
+[Install]
+WantedBy=multi-user.target

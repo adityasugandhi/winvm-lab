@@ -1,0 +1,32 @@
+# ACPI tables contain OEM license keys
+*.bin
+
+# ISOs are huge and not redistributable
+*.iso
+*.img
+
+# Libvirt runtime state
+nvram/
+*.qcow2
+
+# Cloudflare credentials
+cert.pem
+*.json
+credentials-file*
+
+# Local environment overrides
+.env
+*.local
+
+# Editor noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

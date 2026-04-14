@@ -1,0 +1,26 @@
+# Cloudflare Tunnel ingress snippet for exposing the VM's RDP
+# via an authenticated hostname (e.g. rdp.example.org).
+#
+# Append this to your existing cloudflared config.yml ingress list
+# (above the catch-all `service: http_status:404`).
+#
+# IMPORTANT: This doesn't expose raw RDP to the internet. You must also
+# create a Cloudflare Access Application for the hostname with an auth
+# policy (email OTP, SSO, etc.). Without Access, clients cannot connect.
+#
+# See: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/use-cases/rdp/
+
+tunnel: {{YOUR_TUNNEL_UUID}}
+credentials-file: /etc/cloudflared/{{YOUR_TUNNEL_UUID}}.json
+
+ingress:
+  # ... your existing hostnames ...
+
+  # Windows VM RDP
+  - hostname: rdp.example.org
+    # Point to the VM's virbr0/NAT IP, NOT the LAN macvtap IP
+    # (the host can't reach the VM over macvtap — see docs/03-networking.md)
+    service: rdp://192.168.122.84:3389
+
+  # Catch-all (keep this last)
+  - service: http_status:404
