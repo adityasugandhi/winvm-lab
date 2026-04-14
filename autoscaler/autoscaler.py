@@ -82,11 +82,15 @@ def get_guest_memory(domain: str) -> GuestMem | None:
             ["domstats", domain, "--balloon", "--raw", "--nowait"],
             check=False,
         )
-        total_kib = None
+        # IMPORTANT: the denominator is balloon.current (what the guest
+        # actually sees right now), NOT balloon.maximum. Using maximum
+        # makes the scaler think a 5GB-free / 9GB-current guest is "23%"
+        # when it's actually 56% free.
+        total_kib = None    # balloon.current (guest's present allocation)
         avail_kib = None
         for line in out.splitlines():
             line = line.strip()
-            if line.startswith("balloon.maximum="):
+            if line.startswith("balloon.current="):
                 total_kib = int(line.split("=", 1)[1])
             elif line.startswith("balloon.unused="):
                 avail_kib = int(line.split("=", 1)[1])
